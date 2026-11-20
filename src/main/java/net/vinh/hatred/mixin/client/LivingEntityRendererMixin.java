@@ -17,10 +17,7 @@ import net.vinh.hatred.client.animation.AnimationManager;
 import net.vinh.hatred.client.animation.AnimationModelAdapters;
 import net.vinh.hatred.client.animation.BodyTransform;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(LivingEntityRenderer.class)
 public abstract class LivingEntityRendererMixin {

@@ -2,6 +2,7 @@
   "required": true,
   "package": "net.vinh.hatred.mixin",
   "compatibilityLevel": "JAVA_17",
+  "plugin": "net.vinh.hatred.mixin.compat.HatredMixinPlugin",
   "mixins": [
     "EnderDragonEntityMixin",
     "EnderDragonFightMixin",
@@ -12,15 +13,19 @@
     "MinecraftServerMixin",
     "PlayerEntityMixin",
     "PlayerInventoryMixin",
+    "PlayerManagerMixin",
     "ServerPlayerEntityMixin",
     "ServerWorldMixin",
     "WitherEntityMixin",
     "WitherSkullBlockMixin",
     "WorldMixin",
-    "accessor.LivingEntityAccessor"
+    "accessor.ClientConnectionAccessor",
+    "accessor.LivingEntityAccessor",
+    "compat.ErasureMixin"
   ],
   "client": [
     "accessor.CameraAccessor",
+    "accessor.KeyBindingAccessor",
     "client.CameraMixin",
     "client.ClientPlayerEntityMixin",
     "client.InGameHudMixin",

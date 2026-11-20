@@ -2,6 +2,7 @@ package net.vinh.hatred.internal.ability;
 
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.Identifier;
+import net.vinh.hatred.api.ability.AbilityTimeline;
 import net.vinh.hatred.api.util.Args;
 
 public abstract class AbstractAbility {

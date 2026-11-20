@@ -41,8 +41,6 @@ public class AmphoreanHatred implements ModInitializer {
 
 		CommandRegistrationCallback.EVENT.register(AbilityCommand::register);
 
-		C2SPacketHelper.initializeServer();
-
 		ServerEntityEvents.ENTITY_UNLOAD.register((entity, world) -> {
 			if(entity instanceof LivingEntity living) {
 				Schedulers.entity(living).clear();
@@ -79,6 +77,8 @@ public class AmphoreanHatred implements ModInitializer {
 		if(FabricLoader.getInstance().isDevelopmentEnvironment()) {
 			Registry.register(Registries.ITEM, id("test"), new TestItem(new FabricItemSettings()));
 		}
+
+		C2SPacketHelper.initializeServer();
 	}
 
 	public static Identifier id(String name) {

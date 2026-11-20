@@ -8,10 +8,7 @@ import net.minecraft.util.Identifier;
 import net.vinh.hatred.api.ability.Cooldowns;
 import net.vinh.hatred.cca.ModComponents;
 
-import java.util.ArrayList;
-import java.util.IdentityHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public final class AbilityManager {
     private static final Map<MinecraftServer, AbilityManager> MANAGERS =
@@ -36,9 +33,8 @@ public final class AbilityManager {
         );
     }
 
-    @Deprecated
     public boolean hasExecution(LivingEntity caster, Identifier abilityId) {
-        return executions.stream().anyMatch(execution ->
+        return abilityId != null && executions.stream().anyMatch(execution ->
                 execution.caster() == caster
                         && execution.abilityId().equals(abilityId)
                         && !execution.isCancelled()
@@ -50,28 +46,30 @@ public final class AbilityManager {
         executions.add(execution);
     }
 
-    public void cancel(
-            LivingEntity caster,
-            Identifier abilityId,
-            boolean triggerCallback
-    ) {
+    public void cancel(LivingEntity caster, Identifier abilityId, boolean triggerCallback) {
         for (AbilityExecution execution : List.copyOf(executions)) {
-            if (execution.caster() == caster
-                    && execution.abilityId().equals(abilityId)) {
+            if (execution.caster() == caster && execution.abilityId().equals(abilityId)) {
                 execution.cancel(triggerCallback);
             }
         }
     }
 
-    public void cancelAll(
-            LivingEntity caster,
-            boolean triggerCallback
-    ) {
+    public void cancelAll(LivingEntity caster, boolean triggerCallback) {
         for (AbilityExecution execution : List.copyOf(executions)) {
             if (execution.caster() == caster) {
                 execution.cancel(triggerCallback);
             }
         }
+    }
+
+    public Optional<AbilityExecution> getExecution(LivingEntity caster, Identifier abilityId) {
+        return abilityId != null ? executions.stream().filter(
+                execution ->
+                        execution.caster() == caster
+                                && execution.abilityId().equals(abilityId)
+                                && !execution.isCancelled()
+                                && !execution.isFinished()
+        ).findFirst() : Optional.empty();
     }
 
     public boolean hasActiveExecution(LivingEntity caster) {

@@ -3,49 +3,31 @@ package net.vinh.hatred.util;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
-import net.minecraft.network.PacketByteBuf;
+import net.minecraft.client.option.KeyBinding;
 import net.vinh.hatred.api.keybinding.C2SKeyBinding;
+import net.vinh.hatred.mixin.accessor.KeyBindingAccessor;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public final class C2SKeyBindingHelper {
-    private static final List<C2SKeyBinding> BINDINGS = new ArrayList<>();
+    private static final AtomicBoolean initialized = new AtomicBoolean(false);
 
     private C2SKeyBindingHelper() {}
 
-    public static <T extends C2SKeyBinding> T register(T binding) {
-        if(BINDINGS.stream().anyMatch(c2SKeyBinding -> c2SKeyBinding.packetId().equals(c2SKeyBinding.packetId()))) throw new IllegalArgumentException(
-                "Duplicate C2S keybinding packet ID: " + binding.packetId()
-        );
-
-        BINDINGS.add(binding);
-        return binding;
-    }
-
     @Environment(EnvType.CLIENT)
     public static void initializeClient() {
-        for (C2SKeyBinding binding : BINDINGS) {
-            KeyBindingHelper.registerKeyBinding(binding);
-        }
+        if(!initialized.compareAndSet(false, true)) throw new IllegalStateException("Client-side is already initialized");
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            for (C2SKeyBinding binding : BINDINGS) {
-                while (binding.wasPressed()) {
-                    PacketByteBuf buf = PacketByteBufs.empty();
-                    binding.writeBuf(buf);
-
-                    ClientPlayNetworking.send(binding.packetId(), buf);
+            for (KeyBinding binding : KeyBindingAccessor.hatred$accessKeybindings().values()) {
+                if(binding instanceof C2SKeyBinding c2SKeyBinding) {
+                    while (c2SKeyBinding.wasPressed()) {
+                        ClientPlayNetworking.send(c2SKeyBinding.packetId(), PacketByteBufs.create());
+                    }
                 }
             }
         });
-    }
-
-    public static List<C2SKeyBinding> getAll() {
-        return Collections.unmodifiableList(BINDINGS);
     }
 }

@@ -3,6 +3,7 @@ package net.vinh.hatred.internal.ability;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.Identifier;
 import net.vinh.hatred.api.ability.Ability;
+import net.vinh.hatred.api.ability.AbilityTimeline;
 import net.vinh.hatred.api.util.Args;
 
 import java.util.ArrayList;
@@ -42,7 +43,7 @@ public final class AbilityExecution implements AbilityTimeline {
     }
 
     @Override
-    public void atTick(long tick, Runnable action) {
+    public void atTick(long tick, Runnable action, KeyframePolicy policy) {
         if (tick < 0) {
             throw new IllegalArgumentException("Keyframe tick cannot be negative");
         }
@@ -55,10 +56,38 @@ public final class AbilityExecution implements AbilityTimeline {
             throw new IllegalArgumentException("Keyframe action cannot be null");
         }
 
-        keyframes.add(new Keyframe(tick, action));
+        keyframes.add(new Keyframe(tick, action, policy));
     }
 
-    public void tick() {
+    @Override
+    public void reverseTo(long tick) {
+        if(tick >= elapsedTicks || tick < 0) throw new IllegalArgumentException("Parameter \"tick\" must be non-negative and earlier than elapsedTicks");
+
+        for (Keyframe keyframe : keyframes) {
+            if (keyframe.tick() >= tick) {
+                if(keyframe.policy == KeyframePolicy.REPEATABLE) {
+                    keyframe.executed = false;
+                }
+            }
+        }
+
+        this.elapsedTicks = tick;
+    }
+
+    @Override
+    public void skipTo(long tick) {
+        if(tick <= elapsedTicks || tick > ability.duration()) throw new IllegalArgumentException("Parameter \"tick\" must be later than elapsedTicks and no greater than the ability duration");
+
+        for (Keyframe keyframe : keyframes) {
+            if (keyframe.tick() > elapsedTicks && keyframe.tick() < tick) {
+                keyframe.executed = true;
+            }
+        }
+
+        this.elapsedTicks = tick;
+    }
+
+    void tick() {
         if (cancelled || finished) {
             return;
         }
@@ -130,11 +159,13 @@ public final class AbilityExecution implements AbilityTimeline {
     private static final class Keyframe {
         private final long tick;
         private final Runnable action;
+        private final KeyframePolicy policy;
         private boolean executed;
 
-        private Keyframe(long tick, Runnable action) {
+        private Keyframe(long tick, Runnable action, KeyframePolicy policy) {
             this.tick = tick;
             this.action = action;
+            this.policy = policy;
         }
 
         public long tick() {

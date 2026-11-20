@@ -6,8 +6,6 @@ import net.minecraft.client.model.ModelPart;
 import net.minecraft.client.render.entity.model.PlayerEntityModel;
 import net.vinh.hatred.client.animation.*;
 import net.vinh.hatred.internal.AutoRegistry;
-import net.vinh.hatred.networking.packet.CrashS2CPacket;
-import net.vinh.hatred.networking.packet.ShutdownS2CPacket;
 import net.vinh.hatred.networking.packet.*;
 import net.vinh.hatred.util.C2SKeyBindingHelper;
 
@@ -15,8 +13,6 @@ public class AmphoreanHatredClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         AutoRegistry.autoClientBootstrap();
-
-        C2SKeyBindingHelper.initializeClient();
 
         AnimationModelAdapters.<PlayerEntityModel<?>>register(PlayerEntityModel.class, (model, joint, transform) -> {
             ModelPart part = switch (joint) {
@@ -46,5 +42,7 @@ public class AmphoreanHatredClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(ShutdownS2CPacket.ID, ShutdownS2CPacket::handle);
         ClientPlayNetworking.registerGlobalReceiver(GlobalSoundS2CPacket.ID, GlobalSoundS2CPacket::handle);
         ClientPlayNetworking.registerGlobalReceiver(AnimationS2CPacket.ID, AnimationS2CPacket::handle);
+
+        C2SKeyBindingHelper.initializeClient();
     }
 }

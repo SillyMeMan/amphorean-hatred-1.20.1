@@ -12,7 +12,6 @@ import net.vinh.hatred.api.ability.AbilityResult;
 import net.vinh.hatred.api.ability.Cooldowns;
 import net.vinh.hatred.api.builders.DamageContextBuilder;
 import net.vinh.hatred.api.util.Args;
-import net.vinh.hatred.cca.HatredLivingEntityComponent;
 import net.vinh.hatred.cca.ModComponents;
 import net.vinh.hatred.internal.ability.AbilityExecution;
 import net.vinh.hatred.internal.ability.AbilityManager;
@@ -21,6 +20,8 @@ import net.vinh.hatred.api.damage.DamageDistributors;
 import net.vinh.hatred.api.registry.HatredRegistries;
 import net.vinh.hatred.internal.scheduler.EntityScheduler;
 import net.vinh.hatred.internal.scheduler.ScheduledTask;
+
+import java.util.Optional;
 
 public interface LivingEntityInjectionAccess {
     /**
@@ -120,7 +121,9 @@ public interface LivingEntityInjectionAccess {
         AbilityManager manager = AbilityManager.get(server);
 
         if (manager.hasActiveExecution(entity) && !ModComponents.LIVING_ENTITY.get(entity).noStun) {
-            return AbilityResult.FAIL;
+            if(manager.hasExecution(entity, id)) {
+                return AbilityResult.FAIL;
+            }
         }
 
         AbilityExecution execution = new AbilityExecution(
@@ -142,6 +145,40 @@ public interface LivingEntityInjectionAccess {
         ModComponents.LIVING_ENTITY.sync(entity);
 
         return AbilityResult.SUCCESS;
+    }
+
+    default boolean reverseAbilityTo(Ability ability, long tick) {
+        LivingEntity entity = (LivingEntity) this;
+        if(entity.getWorld().isClient()) return false;
+
+        MinecraftServer server = entity.getServer();
+        if(server == null) return false;
+
+        Identifier id = HatredRegistries.ABILITY.getId(ability);
+
+        Optional<AbilityExecution> execution = AbilityManager.get(server).getExecution(entity, id);
+        if(execution.isEmpty()) return false;
+
+        execution.get().reverseTo(tick);
+
+        return true;
+    }
+
+    default boolean skipAbilityTo(Ability ability, long tick) {
+        LivingEntity entity = (LivingEntity) this;
+        if(entity.getWorld().isClient()) return false;
+
+        MinecraftServer server = entity.getServer();
+        if(server == null) return false;
+
+        Identifier id = HatredRegistries.ABILITY.getId(ability);
+
+        Optional<AbilityExecution> execution = AbilityManager.get(server).getExecution(entity, id);
+        if(execution.isEmpty()) return false;
+
+        execution.get().skipTo(tick);
+
+        return true;
     }
 
     default void movementFreeze() {

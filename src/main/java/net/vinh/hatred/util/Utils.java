@@ -47,6 +47,7 @@ import net.vinh.hatred.AmphoreanHatred;
 import net.vinh.hatred.api.ability.Ability;
 import net.vinh.hatred.api.builders.DamageContextBuilder;
 import net.vinh.hatred.api.builders.HudTextBuilder;
+import net.vinh.hatred.api.builders.WorldCopierBuilder;
 import net.vinh.hatred.api.randomizer.DualRandomizer;
 import net.vinh.hatred.api.randomizer.Randomizer;
 import net.vinh.hatred.api.randomizer.EntityRandomizer;
@@ -63,10 +64,6 @@ import net.vinh.hatred.networking.packet.ShutdownS2CPacket;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.net.Inet4Address;
-import java.net.InetAddress;
-import java.time.Clock;
-import java.time.Instant;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
@@ -231,10 +228,6 @@ public final class Utils {
             throw new AssertionError("Not supposed to be instantized!");
         }
 
-        public static void stopServer(MinecraftServer server) {
-            server.stop(false);
-        }
-
         public static void ban(@NotNull ServerPlayerEntity target, Date expiry, Text reason, String source) {
             assert target.getServer() != null;
             BannedPlayerList list = target.getServer().getPlayerManager().getUserBanList();
@@ -372,7 +365,7 @@ public final class Utils {
         }
 
         private void consume() {
-            if(used.compareAndSet(true, true)) {
+            if(!used.compareAndSet(false, true)) {
                 throw new IllegalStateException("This instantiation has already been used");
             }
         }
@@ -389,6 +382,10 @@ public final class Utils {
 
         public static HudTextBuilder textBuilder() {
             return new HudTextBuilder();
+        }
+        
+        public static WorldCopierBuilder worldCopierBuilder() {
+            return new WorldCopierBuilder();
         }
     }
 
