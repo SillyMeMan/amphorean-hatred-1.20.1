@@ -5,7 +5,6 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.Identifier;
-import net.vinh.hatred.api.ability.Cooldowns;
 import net.vinh.hatred.cca.ModComponents;
 
 import java.util.*;

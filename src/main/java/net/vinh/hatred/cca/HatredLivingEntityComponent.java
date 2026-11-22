@@ -4,7 +4,7 @@ import dev.onyxstudios.cca.api.v3.component.sync.AutoSyncedComponent;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.util.Identifier;
-import net.vinh.hatred.api.ability.CooldownEntry;
+import net.vinh.hatred.internal.ability.CooldownEntry;
 import net.vinh.hatred.internal.scheduler.EntityScheduler;
 
 import java.util.HashMap;

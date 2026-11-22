@@ -9,7 +9,7 @@ import net.minecraft.util.Identifier;
 import net.vinh.hatred.AmphoreanHatred;
 import net.vinh.hatred.api.ability.Ability;
 import net.vinh.hatred.api.ability.AbilityResult;
-import net.vinh.hatred.api.ability.Cooldowns;
+import net.vinh.hatred.internal.ability.Cooldowns;
 import net.vinh.hatred.api.builders.DamageContextBuilder;
 import net.vinh.hatred.api.util.Args;
 import net.vinh.hatred.cca.ModComponents;
@@ -101,22 +101,24 @@ public interface LivingEntityInjectionAccess {
         ModComponents.LIVING_ENTITY.sync(entity);
     }
 
-    default AbilityResult attemptAbility(Ability ability) {
+    default AbilityResult castAbility(Ability ability) {
         LivingEntity entity = (LivingEntity) this;
 
         Identifier id = HatredRegistries.ABILITY.getId(ability);
 
-        if (id == null || !Cooldowns.isReady(entity, id)) {
+        if(id == null || !Cooldowns.isReady(entity, id)) {
             return AbilityResult.FAIL;
         }
 
         MinecraftServer server = entity.getServer();
 
-        if (server == null) {
+        if(server == null) {
             return AbilityResult.FAIL;
         }
 
         Args args = ability.preCast(entity).toImmutable();
+
+        if(!ability.castCondition().test(entity, entity.getWorld(), args)) return AbilityResult.FAIL;
 
         AbilityManager manager = AbilityManager.get(server);
 

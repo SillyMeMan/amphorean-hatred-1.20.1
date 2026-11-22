@@ -1,7 +1,8 @@
-package net.vinh.hatred.api.ability;
+package net.vinh.hatred.internal.ability;
 
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.Identifier;
+import net.vinh.hatred.api.ability.Ability;
 import net.vinh.hatred.api.registry.HatredRegistries;
 import net.vinh.hatred.cca.HatredLivingEntityComponent;
 import net.vinh.hatred.cca.ModComponents;

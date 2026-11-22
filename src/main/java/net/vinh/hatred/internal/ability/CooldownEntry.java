@@ -1,4 +1,4 @@
-package net.vinh.hatred.api.ability;
+package net.vinh.hatred.internal.ability;
 
 public class CooldownEntry {
     public long readyTick;

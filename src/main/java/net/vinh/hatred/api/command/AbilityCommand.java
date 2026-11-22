@@ -64,7 +64,7 @@ public class AbilityCommand {
 
         for(Entity entity : EntityArgumentType.getEntities(context, "targets")) {
             if(entity instanceof LivingEntity living) {
-                if(living.attemptAbility(ability).isSuccessful()) i++;
+                if(living.castAbility(ability).isSuccessful()) i++;
             }
         }
 
