@@ -1,4 +1,4 @@
-package net.vinh.hatred.api.damage;
+package net.vinh.hatred.internal.entity;
 
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
@@ -6,7 +6,9 @@ import net.minecraft.entity.damage.DamageType;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.registry.tag.DamageTypeTags;
 import net.minecraft.registry.tag.TagKey;
+import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
+import net.vinh.hatred.api.damage.DamageContext;
 
 public class ContextAwareDamageSource extends DamageSource {
     private final DamageContext context;
@@ -24,7 +26,7 @@ public class ContextAwareDamageSource extends DamageSource {
     public Text getDeathMessage(LivingEntity killed) {
         if(context.deathMessage() != null) {
             if(context.addKilledDisplayNameToMsg()) {
-                return Text.literal(killed.getDisplayName().getString() + context.deathMessage().getString());
+                return ((MutableText) killed.getDisplayName()).append(context.deathMessage());
             } else {
                 return context.deathMessage();
             }
@@ -35,7 +37,7 @@ public class ContextAwareDamageSource extends DamageSource {
 
     @Override
     public boolean isIn(TagKey<DamageType> tag) {
-        if(tag == DamageTypeTags.BYPASSES_INVULNERABILITY && context.bypassesInvulnerability()) return true;
+        if(tag == DamageTypeTags.BYPASSES_INVULNERABILITY && (context.bypassesInvulnerability() || context.bypassesPureInvulnerability())) return true;
         if(tag == DamageTypeTags.BYPASSES_COOLDOWN && context.bypassesCooldown()) return true;
         if(tag == DamageTypeTags.BYPASSES_SHIELD && context.bypassesShield()) return true;
 

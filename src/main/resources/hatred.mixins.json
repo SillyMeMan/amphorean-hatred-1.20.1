@@ -14,13 +14,17 @@
     "PlayerEntityMixin",
     "PlayerInventoryMixin",
     "PlayerManagerMixin",
+    "RemovalReasonMixin",
     "ServerPlayerEntityMixin",
     "ServerWorldMixin",
     "WitherEntityMixin",
     "WitherSkullBlockMixin",
     "WorldMixin",
     "accessor.ClientConnectionAccessor",
+    "accessor.EntityAccessor",
     "accessor.LivingEntityAccessor",
+    "accessor.ServerEntityManagerAccessor",
+    "accessor.ServerWorldAccessor",
     "compat.ErasureMixin"
   ],
   "client": [

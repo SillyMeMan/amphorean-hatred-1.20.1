@@ -123,7 +123,7 @@ public final class AbilityExecution implements AbilityTimeline {
 
         if (triggerCallback && !cancellationCallbackRun) {
             cancellationCallbackRun = true;
-            ability.onCancelled(caster);
+            ability.onCancelled(caster, this.args);
         }
     }
 
@@ -137,6 +137,10 @@ public final class AbilityExecution implements AbilityTimeline {
 
     public Identifier abilityId() {
         return abilityId;
+    }
+
+    public Args args() {
+        return args;
     }
 
     public boolean isCancelled() {

@@ -13,7 +13,7 @@ import net.minecraft.world.World;
 import net.vinh.hatred.cca.ModComponents;
 import net.vinh.hatred.api.collision.Barrier;
 import net.vinh.hatred.api.collision.BarrierManager;
-import net.vinh.hatred.api.damage.ContextAwareDamageSource;
+import net.vinh.hatred.internal.entity.ContextAwareDamageSource;
 import net.vinh.hatred.internal.entity.EntityInjectionAccess;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;

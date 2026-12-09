@@ -4,6 +4,7 @@
 	"version": "${version}",
 	"name": "Amphorean Hatred",
 	"description": "A library built from the hatred of Scepter δ-me13",
+	"accessWidener": "hatred.classtweaker",
 	"authors": [
 		"Cyrene",
 		"Zandar One Kuwabara"
@@ -43,16 +44,16 @@
 	},
 	"custom": {
 		"loom:injected_interfaces": {
-			"net/minecraft/entity/LivingEntity": [
+			"net/minecraft/class_1309": [
 				"net/vinh/hatred/internal/entity/LivingEntityInjectionAccess"
 			],
-			"net/minecraft/entity/player/PlayerEntity": [
+			"net/minecraft/class_1657": [
 				"net/vinh/hatred/internal/entity/PlayerEntityInjectionAccess"
 			],
-			"net/minecraft/entity/Entity": [
+			"net/minecraft/class_1297": [
 				"net/vinh/hatred/internal/entity/EntityInjectionAccess"
 			],
-			"net/minecraft/world/World": [
+			"net/minecraft/class_1937": [
 				"net/vinh/hatred/internal/world/WorldInjectionAccess"
 			]
 		},

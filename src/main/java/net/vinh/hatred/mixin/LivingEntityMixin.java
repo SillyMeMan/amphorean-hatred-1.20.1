@@ -12,7 +12,7 @@ import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.Vec3d;
 import net.vinh.hatred.cca.ModComponents;
-import net.vinh.hatred.api.damage.ContextAwareDamageSource;
+import net.vinh.hatred.internal.entity.ContextAwareDamageSource;
 import net.vinh.hatred.internal.entity.LivingEntityInjectionAccess;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;

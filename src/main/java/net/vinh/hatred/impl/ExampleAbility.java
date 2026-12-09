@@ -52,12 +52,12 @@ public class ExampleAbility extends Ability {
     }
 
     @Override
-    public void onFinished(LivingEntity caster) {
+    public void onFinished(LivingEntity caster, Args args) {
         caster.completeUnfreeze();
     }
 
     @Override
-    public void onCancelled(LivingEntity caster) {
+    public void onCancelled(LivingEntity caster, Args args) {
         caster.completeUnfreeze();
     }
 }

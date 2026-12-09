@@ -17,6 +17,7 @@ public class TestItem extends Item {
     @Override
     public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
         if(world.isClient()) return TypedActionResult.pass(user.getMainHandStack());
+
         return TypedActionResult.success(user.getMainHandStack());
     }
 }

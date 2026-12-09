@@ -1,13 +1,16 @@
 package net.vinh.hatred.api.damage;
 
+import net.minecraft.advancement.criterion.Criteria;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageType;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.registry.tag.DamageTypeTags;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.event.GameEvent;
+import net.vinh.hatred.internal.entity.ContextAwareDamageSource;
 import net.vinh.hatred.mixin.accessor.LivingEntityAccessor;
 
 /**
@@ -104,16 +107,42 @@ public final class DamageApi {
 
         if (healthDamage > 0.0F) {
             target.getDamageTracker().onDamage(source, healthDamage);
-            target.setHealth(newHealth);
+            target.getDataTracker().set(accessor.hatred$accessHealth(), newHealth);
             target.emitGameEvent(GameEvent.ENTITY_DAMAGE);
         }
-
-        accessor.hatred$invokePlayHurtSound(source);
 
         if (newHealth <= 0.0F && oldHealth > 0.0F) {
             if(!accessor.hatred$invokeTryUseTotem(source)) {
                 target.onDeath(source);
             }
+        } else if (!inCooldown) {
+            accessor.hatred$invokePlayHurtSound(source);
+        }
+
+        accessor.hatred$setLastDamageSource(source);
+        accessor.hatred$setLastDamageTime(target.getWorld().getTime());
+
+        Entity attacker = source.getAttacker();
+
+        if (target instanceof ServerPlayerEntity player) {
+            Criteria.ENTITY_HURT_PLAYER.trigger(
+                    player,
+                    source,
+                    damage,
+                    healthDamage,
+                    false
+            );
+        }
+
+        if (attacker instanceof ServerPlayerEntity player) {
+            Criteria.PLAYER_HURT_ENTITY.trigger(
+                    player,
+                    target,
+                    source,
+                    damage,
+                    healthDamage,
+                    false
+            );
         }
 
         return true;

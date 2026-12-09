@@ -29,11 +29,11 @@ public abstract class AbstractAbility {
         return null;
     }
 
-    public void onCancelled(LivingEntity caster) {
+    public void onCancelled(LivingEntity caster, Args args) {
 
     }
 
-    public void onFinished(LivingEntity caster) {
+    public void onFinished(LivingEntity caster, Args args) {
 
     }
 

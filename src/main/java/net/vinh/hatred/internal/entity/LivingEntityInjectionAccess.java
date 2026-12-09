@@ -5,10 +5,14 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageTypes;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.vinh.hatred.AmphoreanHatred;
 import net.vinh.hatred.api.ability.Ability;
 import net.vinh.hatred.api.ability.AbilityResult;
+import net.vinh.hatred.api.damage.EradicationResult;
 import net.vinh.hatred.internal.ability.Cooldowns;
 import net.vinh.hatred.api.builders.DamageContextBuilder;
 import net.vinh.hatred.api.util.Args;
@@ -24,6 +28,54 @@ import net.vinh.hatred.internal.scheduler.ScheduledTask;
 import java.util.Optional;
 
 public interface LivingEntityInjectionAccess {
+    /**
+     * {@link LivingEntityInjectionAccess#eradicate(Text)} with a default death message.
+     *
+     * @return An enum constant representing the layer at which the entity was eradicated.
+     * @apiNote Due to various constraints, only layers 1–3 are used for players,
+     * while layers 4–5 are reserved for non-player entities.
+     *
+     * @since Amphorean Hatred 2.0.1
+     */
+    default EradicationResult eradicate() {
+        return eradicate(Text.literal(" was eradicated"));
+    }
+
+    /**
+     * A five-layer method designed to completely snap an entity out of existence,
+     * with each successive layer becoming more invasive than the last.
+     *
+     * @param deathMessage The death message to use when eradicating the entity.
+     * @return An enum constant representing the layer at which the entity was eradicated.
+     * @apiNote Due to various constraints, only layers 1–3 are used for players,
+     * while layers 4–5 are reserved for non-player entities.
+     *
+     * @since Amphorean Hatred 2.0.1
+     */
+    default EradicationResult eradicate(Text deathMessage) {
+        LivingEntity target = (LivingEntity) this;
+
+        if(!(target.getWorld() instanceof ServerWorld)) return EradicationResult.INVALID_SIDE;
+
+        EradicationResult result = EradicationLayers.layerOne(target, deathMessage);
+        if (result != EradicationResult.FAILED) return result;
+
+        result = EradicationLayers.layerTwo(target, deathMessage);
+        if (result != EradicationResult.FAILED) return result;
+
+        result = EradicationLayers.layerThree(target, deathMessage);
+        if (result != EradicationResult.FAILED) return result;
+
+        if(!(target instanceof ServerPlayerEntity)) {
+            result = EradicationLayers.layerFour(target, deathMessage);
+            if (result != EradicationResult.FAILED) return result;
+
+            result = EradicationLayers.finale(target, deathMessage);
+        }
+
+        return result;
+    }
+
     /**
      * A more configurable version of the {@link Entity#kill()} method.
      * @param builder Primarily used to specify a damage type and/or a custom death message. If the damage type is not specified, it will default to using {@link DamageTypes#GENERIC} and its death message if none is added.

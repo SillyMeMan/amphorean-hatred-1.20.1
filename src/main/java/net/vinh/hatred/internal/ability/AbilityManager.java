@@ -111,7 +111,7 @@ public final class AbilityManager {
                     : execution.ability().cooldown();
 
             if(execution.isFinished()) {
-                execution.ability().onFinished(caster);
+                execution.ability().onFinished(caster, execution.args());
             }
 
             if (caster.getServer() != null) {
