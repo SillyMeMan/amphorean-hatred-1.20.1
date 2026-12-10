@@ -65,7 +65,7 @@ public class AmphoreanHatred implements ModInitializer {
 			component.isInvulnerable = false;
 			component.isPureInvulnerable = false;
 
-			player.syncComponent(ModComponents.LIVING_ENTITY);
+			player.syncComponent(ModComponents.ENTITY);
 		});
 
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, damageSource) -> Schedulers.entity(entity).clear());

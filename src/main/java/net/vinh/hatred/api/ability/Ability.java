@@ -1,5 +1,6 @@
 package net.vinh.hatred.api.ability;
 
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Util;
@@ -24,12 +25,12 @@ public class Ability extends AbstractAbility {
     }
 
     @Override
-    public Args preCast(LivingEntity caster) {
+    public Args preCast(Entity caster) {
         return Args.ofImmutable();
     }
 
     @Override
-    public void cast(AbilityTimeline timeline, LivingEntity caster, Args args) {
+    public void cast(AbilityTimeline timeline, Entity caster, Args args) {
 
     }
 

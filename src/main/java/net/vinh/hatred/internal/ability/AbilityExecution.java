@@ -1,6 +1,6 @@
 package net.vinh.hatred.internal.ability;
 
-import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.Entity;
 import net.minecraft.util.Identifier;
 import net.vinh.hatred.api.ability.Ability;
 import net.vinh.hatred.api.ability.AbilityTimeline;
@@ -11,7 +11,7 @@ import java.util.Comparator;
 import java.util.List;
 
 public final class AbilityExecution implements AbilityTimeline {
-    private final LivingEntity caster;
+    private final Entity caster;
     private final Ability ability;
     private final Identifier abilityId;
     private final Args args;
@@ -26,7 +26,7 @@ public final class AbilityExecution implements AbilityTimeline {
     private boolean cancellationCallbackRun;
 
     public AbilityExecution(
-            LivingEntity caster,
+            Entity caster,
             Ability ability,
             Identifier abilityId,
             Args args
@@ -127,7 +127,7 @@ public final class AbilityExecution implements AbilityTimeline {
         }
     }
 
-    public LivingEntity caster() {
+    public Entity caster() {
         return caster;
     }
 

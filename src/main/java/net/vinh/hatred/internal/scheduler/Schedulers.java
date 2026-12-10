@@ -10,6 +10,6 @@ public final class Schedulers {
     }
 
     public static EntityScheduler entity(LivingEntity entity) {
-        return ModComponents.LIVING_ENTITY.get(entity).getScheduler();
+        return ModComponents.ENTITY.get(entity).getScheduler();
     }
 }

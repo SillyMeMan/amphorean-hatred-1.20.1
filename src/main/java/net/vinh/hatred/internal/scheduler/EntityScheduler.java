@@ -36,7 +36,7 @@ public final class EntityScheduler {
     public static ScheduledTask schedule(LivingEntity entity, long delay, Runnable action) {
         if (!(entity.getWorld() instanceof ServerWorld world)) return null;
 
-        EntityScheduler scheduler = ModComponents.LIVING_ENTITY.get(entity).getScheduler();
+        EntityScheduler scheduler = ModComponents.ENTITY.get(entity).getScheduler();
 
         WorldScheduler worldScheduler = ModComponents.WORLD.get(world).getScheduler();
 
@@ -51,7 +51,7 @@ public final class EntityScheduler {
     public static ScheduledTask scheduleRepeating(Entity entity, long interval, Runnable action) {
         if (!(entity.getWorld() instanceof ServerWorld world)) return null;
 
-        EntityScheduler scheduler = ModComponents.LIVING_ENTITY.get(entity).getScheduler();
+        EntityScheduler scheduler = ModComponents.ENTITY.get(entity).getScheduler();
 
         WorldScheduler worldScheduler = ModComponents.WORLD.get(world).getScheduler();
 

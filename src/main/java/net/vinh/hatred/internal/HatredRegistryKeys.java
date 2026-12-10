@@ -1,4 +1,4 @@
-package net.vinh.hatred.api.registry;
+package net.vinh.hatred.internal;
 
 import net.minecraft.registry.Registry;
 import net.minecraft.registry.RegistryKey;

@@ -1,19 +1,19 @@
 package net.vinh.hatred.internal.ability;
 
-import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.Entity;
 import net.minecraft.util.Identifier;
 import net.vinh.hatred.api.ability.Ability;
 import net.vinh.hatred.api.registry.HatredRegistries;
-import net.vinh.hatred.cca.HatredLivingEntityComponent;
+import net.vinh.hatred.cca.HatredEntityComponent;
 import net.vinh.hatred.cca.ModComponents;
 
 import java.util.Map;
 import java.util.Objects;
 
 public final class Cooldowns {
-    public static void resetCooldown(LivingEntity entity, Identifier ability, boolean includeCooldownGroup) {
+    public static void resetCooldown(Entity entity, Identifier ability, boolean includeCooldownGroup) {
         Map<Identifier, CooldownEntry> cooldowns =
-                ModComponents.LIVING_ENTITY.get(entity).getCooldowns();
+                ModComponents.ENTITY.get(entity).getCooldowns();
 
         if (!includeCooldownGroup) {
             cooldowns.remove(ability);
@@ -39,20 +39,20 @@ public final class Cooldowns {
             }
         }
 
-        ModComponents.LIVING_ENTITY.sync(entity);
+        ModComponents.ENTITY.sync(entity);
     }
 
-    public static void resetAllCooldown(LivingEntity entity) {
-        ModComponents.LIVING_ENTITY.get(entity)
+    public static void resetAllCooldown(Entity entity) {
+        ModComponents.ENTITY.get(entity)
                 .getCooldowns()
                 .clear();
-        ModComponents.LIVING_ENTITY.sync(entity);
+        ModComponents.ENTITY.sync(entity);
     }
 
-    public static boolean isReady(LivingEntity entity, Identifier ability) {
+    public static boolean isReady(Entity entity, Identifier ability) {
         assert entity.getServer() != null;
 
-        HatredLivingEntityComponent component = ModComponents.LIVING_ENTITY.get(entity);
+        HatredEntityComponent component = ModComponents.ENTITY.get(entity);
 
         Map<Identifier, CooldownEntry> cooldowns = component.getCooldowns();
 
@@ -65,7 +65,7 @@ public final class Cooldowns {
         return entry == null || entry.readyTick <= entity.getServer().getTicks();
     }
 
-    public static void setCooldown(LivingEntity entity, Identifier ability, long cooldown) {
+    public static void setCooldown(Entity entity, Identifier ability, long cooldown) {
         assert entity.getServer() != null;
 
         Ability target = Objects.requireNonNull(
@@ -75,13 +75,13 @@ public final class Cooldowns {
 
         Identifier group = target.cooldownGroup();
 
-        Map<Identifier, CooldownEntry> cooldowns = ModComponents.LIVING_ENTITY.get(entity).getCooldowns();
+        Map<Identifier, CooldownEntry> cooldowns = ModComponents.ENTITY.get(entity).getCooldowns();
 
         long readyTick = entity.getServer().getTicks() + cooldown;
 
         if (group == null) {
             setCooldownEntry(cooldowns, ability, readyTick);
-            ModComponents.LIVING_ENTITY.sync(entity);
+            ModComponents.ENTITY.sync(entity);
             return;
         }
 
@@ -93,7 +93,7 @@ public final class Cooldowns {
             }
         }
 
-        ModComponents.LIVING_ENTITY.sync(entity);
+        ModComponents.ENTITY.sync(entity);
     }
 
     private static void setCooldownEntry(

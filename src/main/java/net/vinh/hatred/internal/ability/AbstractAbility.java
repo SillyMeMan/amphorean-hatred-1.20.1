@@ -1,5 +1,6 @@
 package net.vinh.hatred.internal.ability;
 
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.Identifier;
 import net.minecraft.world.World;
@@ -10,11 +11,11 @@ import net.vinh.hatred.api.util.Args;
 import java.util.function.Predicate;
 
 public abstract class AbstractAbility {
-    public abstract Args preCast(LivingEntity caster);
+    public abstract Args preCast(Entity caster);
 
-    public abstract void cast(AbilityTimeline timeline, LivingEntity caster, Args args);
+    public abstract void cast(AbilityTimeline timeline, Entity caster, Args args);
 
-    public TriPredicate<LivingEntity, World, Args> castCondition() {
+    public TriPredicate<Entity, World, Args> castCondition() {
         return (entity, world, args) -> true;
     }
 
@@ -29,11 +30,11 @@ public abstract class AbstractAbility {
         return null;
     }
 
-    public void onCancelled(LivingEntity caster, Args args) {
+    public void onCancelled(Entity caster, Args args) {
 
     }
 
-    public void onFinished(LivingEntity caster, Args args) {
+    public void onFinished(Entity caster, Args args) {
 
     }
 

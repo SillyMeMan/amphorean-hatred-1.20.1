@@ -59,11 +59,13 @@
 		},
 		"hatred:registry": {
 			"common": [
-				"net.vinh.hatred.impl.HatredExamples"
+				"net.vinh.hatred.impl.HatredExamples",
+				"net.vinh.hatred.entity.HatredEntities"
 			]
 		},
 		"cardinal-components": [
 			"hatred:living_component",
+			"hatred:entity_component",
 			"hatred:world_component",
 			"hatred:player_component"
 		]

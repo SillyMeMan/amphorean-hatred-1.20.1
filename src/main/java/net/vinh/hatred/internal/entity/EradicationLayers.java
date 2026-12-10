@@ -112,7 +112,7 @@ public final class EradicationLayers {
         return EradicationResult.FAILED;
     }
 
-    public static EradicationResult finale(LivingEntity target, Text deathMessage) {
+    static EradicationResult finale(LivingEntity target, Text deathMessage) {
         if(!(target.getWorld() instanceof ServerWorld)) return EradicationResult.INVALID_SIDE;
 
         EntityAccessor accessor = (EntityAccessor) target;

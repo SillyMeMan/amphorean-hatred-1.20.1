@@ -7,4 +7,6 @@ import java.lang.annotation.Target;
 
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.TYPE)
-public @interface AutoInitializer {}
+public @interface AutoInitializer {
+    InitializationEnvironment value() default InitializationEnvironment.COMMON;
+}

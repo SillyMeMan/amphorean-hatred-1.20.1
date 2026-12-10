@@ -2,6 +2,7 @@ package net.vinh.hatred.internal.ability;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.Identifier;
@@ -32,7 +33,7 @@ public final class AbilityManager {
         );
     }
 
-    public boolean hasExecution(LivingEntity caster, Identifier abilityId) {
+    public boolean hasExecution(Entity caster, Identifier abilityId) {
         return abilityId != null && executions.stream().anyMatch(execution ->
                 execution.caster() == caster
                         && execution.abilityId().equals(abilityId)
@@ -45,7 +46,7 @@ public final class AbilityManager {
         executions.add(execution);
     }
 
-    public void cancel(LivingEntity caster, Identifier abilityId, boolean triggerCallback) {
+    public void cancel(Entity caster, Identifier abilityId, boolean triggerCallback) {
         for (AbilityExecution execution : List.copyOf(executions)) {
             if (execution.caster() == caster && execution.abilityId().equals(abilityId)) {
                 execution.cancel(triggerCallback);
@@ -53,7 +54,7 @@ public final class AbilityManager {
         }
     }
 
-    public void cancelAll(LivingEntity caster, boolean triggerCallback) {
+    public void cancelAll(Entity caster, boolean triggerCallback) {
         for (AbilityExecution execution : List.copyOf(executions)) {
             if (execution.caster() == caster) {
                 execution.cancel(triggerCallback);
@@ -61,7 +62,7 @@ public final class AbilityManager {
         }
     }
 
-    public Optional<AbilityExecution> getExecution(LivingEntity caster, Identifier abilityId) {
+    public Optional<AbilityExecution> getExecution(Entity caster, Identifier abilityId) {
         return abilityId != null ? executions.stream().filter(
                 execution ->
                         execution.caster() == caster
@@ -71,7 +72,7 @@ public final class AbilityManager {
         ).findFirst() : Optional.empty();
     }
 
-    public boolean hasActiveExecution(LivingEntity caster) {
+    public boolean hasActiveExecution(Entity caster) {
         return executions.stream().anyMatch(execution ->
                 execution.caster() == caster
                         && !execution.isCancelled()
@@ -103,7 +104,7 @@ public final class AbilityManager {
             return;
         }
 
-        LivingEntity caster = execution.caster();
+        Entity caster = execution.caster();
 
         try {
             long cooldown = execution.isCancelled()
@@ -123,9 +124,9 @@ public final class AbilityManager {
             }
         } finally {
             if (caster.getServer() != null) {
-                ModComponents.LIVING_ENTITY.get(caster).isUsingAbility = hasActiveExecution(caster);
+                ModComponents.ENTITY.get(caster).isUsingAbility = hasActiveExecution(caster);
 
-                ModComponents.LIVING_ENTITY.sync(caster);
+                ModComponents.ENTITY.sync(caster);
             }
         }
     }
