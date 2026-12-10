@@ -13,7 +13,8 @@ repositories {
 
 gradlePlugin {
     plugins {
-        register("net.vinh.hatred") {
+        register("hatred") {
+            id = 'net.vinh.hatred'
             implementationClass = 'net.vinh.hatred.plugin.HatredGradlePlugin'
         }
     }

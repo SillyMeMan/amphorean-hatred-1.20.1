@@ -1,7 +1,6 @@
 plugins {
 	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
 	id 'maven-publish'
-    id 'net.vinh.hatred'
 }
 
 version = project.mod_version

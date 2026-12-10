@@ -6,6 +6,7 @@ pluginManagement {
         }
         mavenCentral()
         gradlePluginPortal()
+        maven { url = 'https://jitpack.io' }
     }
 
     if (System.getenv('JITPACK') != 'true') {
