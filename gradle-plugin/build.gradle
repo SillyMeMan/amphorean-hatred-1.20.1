@@ -1,0 +1,20 @@
+plugins {
+    id 'java'
+    id 'java-gradle-plugin'
+    id 'maven-publish'
+}
+
+version = System.getenv('VERSION') ?: 'development'
+group = 'net.vinh'
+
+repositories {
+    mavenCentral()
+}
+
+gradlePlugin {
+    plugins {
+        register("net.vinh.hatred") {
+            implementationClass = 'net.vinh.hatred.plugin.HatredGradlePlugin'
+        }
+    }
+}
