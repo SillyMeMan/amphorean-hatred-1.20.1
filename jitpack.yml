@@ -1,2 +1,5 @@
 jdk:
   - openjdk21
+
+install:
+  - ./gradlew :processor:build :gradle-plugin:build :processor:publishToMavenLocal :gradle-plugin:publishToMavenLocal

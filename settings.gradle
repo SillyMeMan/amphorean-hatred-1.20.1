@@ -8,8 +8,14 @@ pluginManagement {
         gradlePluginPortal()
     }
 
-    includeBuild('gradle-plugin')
+    if (System.getenv('JITPACK') != 'true') {
+        includeBuild('gradle-plugin')
+    }
 }
 
 include 'processor'
+
+if (System.getenv('JITPACK') == 'true') {
+    include 'gradle-plugin'
+}
 
